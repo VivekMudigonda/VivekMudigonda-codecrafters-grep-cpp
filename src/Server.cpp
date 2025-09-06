@@ -9,14 +9,11 @@ bool match_pattern(const std::string &input_line, const std::string &pattern)
     }
     else if (pattern == "\\d")
     {
-        for (char c : input_line)
-        {
-            if (c >= '0' && c <= '9')
-            {
-                return true;
-            }
-        }
-        return false;
+        return input_line.find_first_of("0123456789") != std::string::npos;
+    }
+    else if (pattern == "\\w")
+    {
+        return input_line.find_first_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_") != std::string::npos;
     }
     else
     {
