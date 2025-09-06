@@ -15,10 +15,15 @@ bool match_pattern(const std::string &input_line, const std::string &pattern)
     {
         return input_line.find_first_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_") != std::string::npos;
     }
-    else if (pattern.front() == '[' && pattern.back() == ']' && pattern.length() > 2)
+    else if (pattern.length() > 2 && pattern.front() == '[' && pattern.back() == ']')
     {
         std::string chars = pattern.substr(1, pattern.length() - 2);
         return input_line.find_first_of(chars) != std::string::npos;
+    }
+    else if (pattern.length() > 3 && pattern.front() == '[' && pattern.back() == ']' && pattern[1] == '^')
+    {
+        std::string chars = pattern.substr(2, pattern.length() - 3);
+        return input_line.find_first_not_of(chars) != std::string::npos;
     }
     else
     {
