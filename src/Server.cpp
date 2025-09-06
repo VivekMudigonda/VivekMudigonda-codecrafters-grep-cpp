@@ -13,10 +13,10 @@ bool match_pattern(const std::string &input_line, const std::string &pattern)
         {
             if (c >= '0' && c <= '9')
             {
-                return 1;
+                return true;
             }
         }
-        return 0;
+        return false;
     }
     else
     {
