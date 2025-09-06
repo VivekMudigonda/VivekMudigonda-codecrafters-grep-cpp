@@ -17,13 +17,11 @@ bool match_pattern(const std::string &input_line, const std::string &pattern)
     }
     else if (pattern.length() > 2 && pattern.front() == '[' && pattern.back() == ']')
     {
-        std::string chars = pattern.substr(1, pattern.length() - 2);
-        return input_line.find_first_of(chars) != std::string::npos;
-    }
-    else if (pattern.length() > 3 && pattern.front() == '[' && pattern.back() == ']' && pattern[1] == '^')
-    {
-        std::string chars = pattern.substr(2, pattern.length() - 3);
-        return input_line.find_first_not_of(chars) == std::string::npos;
+        if (pattern.at(1) == '^')
+        {
+            return input_line.find_first_not_of(pattern.substr(2, pattern.length() - 3)) != std::string::npos;
+        }
+        return input_line.find_first_of(pattern.substr(1, pattern.length() - 2)) != std::string::npos;
     }
     else
     {
