@@ -7,7 +7,7 @@ bool match_pattern(const std::string &input_line, const std::string &pattern)
     {
         return input_line.find(pattern) != std::string::npos;
     }
-    else if (pattern == "\d")
+    else if (pattern == "\\d")
     {
         for (char c : input_line)
         {
