@@ -22,7 +22,7 @@ bool match_pattern(const std::string &input_line, const std::string &pattern)
     }
     else if (pattern.length() > 3 && pattern.front() == '[' && pattern.back() == ']' && pattern[1] == '^')
     {
-        std::string chars = pattern.substr(2, pattern.length() - 2);
+        std::string chars = pattern.substr(2, pattern.length() - 3);
         return input_line.find_first_not_of(chars) != std::string::npos;
     }
     else
